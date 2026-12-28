@@ -21,6 +21,10 @@
       "destination": "/terms/index.html"
     },
     {
+      "source": "/delete-account",
+      "destination": "/delete-account/index.html"
+    },
+    {
       "source": "/testflight",
       "destination": "/testflight/index.html"
     },

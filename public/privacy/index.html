@@ -63,9 +63,9 @@
   what we collect, what other people can see, and how to get rid of it.</p>
 
   <div class="callout">
-    <p><strong>The short version.</strong> We never show anyone your exact position. Other users see a
-    pin deliberately moved away from where you really are, by at least about 2.5 miles, and by more
-    if you choose. We do not sell your personal information, and the app does not currently show
+    <p><strong>The short version.</strong> We offset your pin so other members see an approximate
+    area, not your exact spot. It is moved away from where you are by at least about 2.5 miles, and
+    by more if you choose. We do not sell your personal information, and the app does not currently show
     advertising.</p>
   </div>
 
@@ -158,7 +158,7 @@
     <tr><td>Supabase</td><td>Database, accounts, photo storage. Everything above is stored here, except support requests, which reach us by email.</td></tr>
     <tr><td>Expo</td><td>Delivers push notifications to your device. A message notification includes the sender's name and a preview of up to 120 characters of the message</td></tr>
     <tr><td>Apple / Google</td><td>Map tiles are rendered by the maps service on your device. Apple or Google also carries push notifications, including message previews, to your phone</td></tr>
-    <tr><td>Resend</td><td>Sends our emails: account confirmation, support requests and replies, and notices to our support team, including Android beta requests</td></tr>
+    <tr><td>Resend</td><td>Sends our emails: account confirmation, password resets, waitlist updates, support requests, and notices to our support team (such as reports, error alerts and Android beta requests)</td></tr>
     <tr><td>Apple App Store and TestFlight, Google Play</td><td>Distribute the app. If you install or test through them, their own privacy policies cover what they collect</td></tr>
   </table>
 
@@ -181,17 +181,23 @@
   <p>Go to <strong>Settings → Delete my account</strong>. This permanently removes your profile,
   photos, location, nearby alert records, connections, connection requests and their notes, close
   friend and block lists, the messages you sent, settings, notification token, device details and
-  the code made from your network address at sign-up. It cannot be undone.</p>
+  the code made from your network address at sign-up. Messages other people sent you stay in their
+  conversations. It cannot be undone.</p>
   <p>Step-by-step instructions: <a href="/delete-account/">Delete your account</a></p>
   <p>A few things are kept, because they are about other people's safety as well as yours:</p>
   <ul>
     <li><strong>Reports.</strong> A report you made, or one made about you, stays with us after either
-      account is deleted, together with the copy of the reported content and photos taken when it was
+      account is deleted, together with the copy of the reported profile and photos taken when it was
       made. Otherwise somebody could escape a report by deleting their account.</li>
     <li><strong>Messages to our support team.</strong> Feedback or support requests you sent us are
       kept, together with your email and account ID, so we can handle your request.</li>
-    <li><strong>Error reports</strong> already sent from your phone stay, with your account no longer
-      attached.</li>
+    <li><strong>Error reports</strong> already sent from your phone stay. We remove the link to your
+      account in our database, but alert emails our team received may still show your account ID.</li>
+    <li><strong>Support and moderation records.</strong> If our team ever took a support or
+      moderation action on your account (such as sending a password reset, or suspending or removing
+      the account) or reviewed a report that involves you, our permanent internal activity log keeps
+      a record of that action, including the date, any reason recorded, and the account ID, name or
+      email address recorded at the time.</li>
   </ul>
   <p>If you joined our waitlist or asked for an Android beta invite on our website, that record is
   separate from your account and is not removed with it. See &ldquo;The waitlist on our
@@ -205,19 +211,21 @@
   storage that only our team can open, so they cannot be changed or deleted before we have looked at
   them. Nobody else, including the person you reported, can see your report.</p>
   <p><strong>If we remove an account</strong> for breaking our Terms, we delete the account and its
-  data. We keep one record so the same person cannot simply sign up again, and so we can review an
-  appeal fairly. That record holds:</p>
+  data. To stop the same person signing up again and to review an appeal fairly, we keep a
+  blocked-list record holding:</p>
   <ul>
-    <li>a one-way, keyed code made from the email address (not the address itself, and it cannot be
-      turned back into one);</li>
-    <li>the reason and the date;</li>
-    <li>a copy of the reports, our notes and the photo evidence that led to the decision.</li>
+    <li>a one-way, keyed code made from the email address (it cannot be turned back into the
+      address);</li>
+    <li>the reason, the category and the date;</li>
+    <li>a copy of the reports, our notes, prior moderation history and the photo evidence that led
+      to the decision.</li>
   </ul>
-  <p>When somebody tries to sign up, we check their email address against these codes. The record is
-  kept until we decide to lift it. If we do, we delete it and keep only a note that it was lifted,
-  when and why. To appeal, email
-  <a href="mailto:support@rvneighborsapp.com">support@rvneighborsapp.com</a> from the address on the
-  account.</p>
+  <p>When somebody tries to sign up, we check their email address against these codes. The
+  blocked-list record is kept until we decide to lift it. If we lift it, we delete the blocked-list
+  entry and its bundled copy, and keep an administrative record of the removal and when and why it
+  was lifted. Any underlying reports and our permanent activity log (described above) remain. To
+  appeal, email <a href="mailto:support@rvneighborsapp.com">support@rvneighborsapp.com</a> from the
+  address on the account.</p>
 
   <h2>How long we keep things</h2>
   <p>We keep your data while your account exists, and deleting your account removes it, except for
@@ -242,9 +250,10 @@
     request about something that was said before it was cleared. After 365 days they are removed
     permanently.</p>
   </div>
-  <p>Separately, if you report somebody, we store a copy of the content you reported at the moment
-  you reported it, so that it cannot be edited or cleared away before we have looked at it. That
-  copy is part of the report rather than the conversation.</p>
+  <p>Separately, if you report somebody, we store what you write in the report along with a copy of
+  their profile and photos as they stood at that moment, so they cannot be edited or deleted before
+  we have looked at them. Messages from a conversation are not automatically copied into the report,
+  though cleared messages remain held for up to 365 days as described above.</p>
 
   <h2>The waitlist on our website</h2>
   <p>If you enter your email address in the &ldquo;Notify Me&rdquo; box on rvneighborsapp.com, we
